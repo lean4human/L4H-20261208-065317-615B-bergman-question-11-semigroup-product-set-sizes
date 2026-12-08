@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a commutative semigroup with absorbing zero $0$",
+      "id": "commutative-semigroup-with-zero",
+      "lean_fragment": "∀ (S : Type*) [SemigroupWithZero S] [IsMulCommutative S]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $X\\subseteq S$ be finite",
+      "id": "finite-subset",
+      "lean_fragment": "(X : Set S),\n    X.Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent $n$ ranges over all positive integers.",
+      "id": "positive-pure-power",
+      "lean_fragment": "def BergmanQ11.positivePower {S : Type*} [Mul S] (x : S) : ℕ → S\n  | 0 => x\n  | k + 1 => x * BergmanQ11.positivePower x k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x\\mapsto x^n$ is injective on $X$",
+      "id": "injective-on-X",
+      "lean_fragment": "Set.InjOn (fun x => BergmanQ11.positivePower x n) X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sends every nonzero element of $X$ to a nonzero element",
+      "id": "nonvanishing-on-nonzero-X",
+      "lean_fragment": "(∀ x ∈ X, x ≠ 0 → BergmanQ11.positivePower x n ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X^i=\\{x_1\\cdots x_i \\mid x_1,\\ldots,x_i\\in X\\}.",
+      "id": "mixed-products",
+      "lean_fragment": "def BergmanQ11.mixedPower {S : Type*} [Mul S] (X : Set S) : ℕ → Set S\n  | 0 => X\n  | k + 1 => Set.image2 (· * ·) X (BergmanQ11.mixedPower X k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|",
+      "id": "interval-and-cardinality",
+      "lean_fragment": "∀ i : ℕ, i ≤ n →\n      (X \\ {0}).ncard ≤ (BergmanQ11.mixedPower X i \\ {0}).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d208f1ae4ccb556eec65d771cd42c80b8ed49184",
+  "reading": {
+    "en": {
+      "contribution": "This target states the affirmative assertion of Question 11 using positive power indices and cardinalities after deleting zero.",
+      "credit": "George M. Bergman posed Question 11 in arXiv:1206.0326v1 on 1 June 2012. The v2 text of 2 January 2013 and his final typeset copy retain it. The publication is Contemporary Mathematics 609 (2014), pp. 1–17, DOI 10.1090/conm/609/12101. Bergman proves the prime case in Corollary 10 and explains the prime-power extension. TrureTuring formalizes counts for two specified cyclic families at 6a75e45ffa17e072af804ba14016546336421869.",
+      "motivation": "Bergman asks whether separation and nonvanishing of pure powers force every shorter mixed product set to contain at least as many nonzero elements as the original finite subset.",
+      "statement": "Let $S$ be a commutative semigroup with absorbing zero $0$, and let $X\\subseteq S$ be finite. Fix a positive integer $n$ for which $x\\mapsto x^n$ is injective on $X$ and sends every nonzero element of $X$ to a nonzero element. For each positive integer $i$, define\n$$\nX^i=\\{x_1\\cdots x_i \\mid x_1,\\ldots,x_i\\in X\\}.\n$$\nMust the bound\n$$\n\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|\n$$\nhold for every integer $i$ with $1\\leq i\\leq n$?",
+      "title": "Bergman’s Question 11 on the size of semigroup product sets"
+    },
+    "zh": {
+      "contribution": "冻结目标用从一次幂开始的递归和删去零元后的基数，刻画原第 11 问的肯定命题。",
+      "credit": "George M. Bergman 于 2012 年 6 月 1 日在 arXiv:1206.0326v1 提出此问。2013 年 1 月 2 日的 v2 及作者最终排印稿保留此问。正式出版为 Contemporary Mathematics 609（2014），第 1–17 页，DOI 10.1090/conm/609/12101。Bergman 的推论 10 给出素数情形，紧随其后的段落说明素数幂情形。TrureTuring 在固定提交 6a75e45ffa17e072af804ba14016546336421869 形式化了两类指定循环半群的乘积计数。",
+      "motivation": "Bergman 询问，纯幂的单射性与保非零性是否能保证每个较短混合乘积集的非零元素至少与原有限子集的非零元素一样多。",
+      "statement": "设 $S$ 为带吸收零元 $0$ 的交换半群，$X\\subseteq S$ 为有限集。设正整数 $n$ 满足下述条件。幂映射 $x\\mapsto x^n$ 在 $X$ 上是单射，且将 $X$ 中每个非零元映为非零元。对每个正整数 $i$，定义\n$$\nX^i=\\{x_1\\cdots x_i \\mid x_1,\\ldots,x_i\\in X\\}.\n$$\n问对每个满足 $1\\leq i\\leq n$ 的整数 $i$，是否都有\n$$\n\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|\n$$\n成立？",
+      "title": "伯格曼第 11 问（半群乘积集的大小）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-065317-615B-bergman-question-11-semigroup-product-set-sizes",
+  "review_scope": {
+    "boundary_cases": "X can be empty or consist only of zero. Lean index zero gives length one. The upper endpoint follows from the two power hypotheses and the inclusion of pure powers in mixed powers.",
+    "correspondence": {
+      "conclusion": "At each positive length up to and including n, there are at least as many nonzero mixed products as nonzero members of X.",
+      "correspondence": "Induction gives the prescribed two kinds of powers and the finiteness of each mixed product set. The bijections n ↦ n+1 and i ↦ i+1 take the Lean quantifiers and i ≤ n to the paper’s positive integers and 1 ≤ i ≤ n. Finite ncard and ordinary cardinality coincide after deleting zero.",
+      "definitions": "positivePower x k repeats x exactly k+1 times. mixedPower X k ranges over the independent products of k+1 factors from X. Set difference deletes the absorbing zero.",
+      "hypotheses": "S is an arbitrary commutative semigroup with absorbing zero, X is finite, and the positive n-th power map is injective on X and preserves nonzero elements of X.",
+      "reviewer": "site-review-g0YhJdCH5m7tnbFqkZeTrrBW6xu8wJZosCaTQyXmSKc",
+      "scope": "The target is the original commutative Question 11 for all positive exponents. Conjecture 8 concerns total semigroup size, Question 15 concerns contracted vector powers, Questions 16–18 and 23 concern dimensions, and Question 19 changes hypotheses.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §3, p. 5, Question 11, https://arxiv.org/html/1206.0326v2#Thmtheorem11. The power conventions and Corollary 10 precede it on the same page."
+    },
+    "dependencies": "The original statement and definitions are in §3. The target uses Mathlib semigroup classes, Set.image2, Set.InjOn, Set.Finite and Set.ncard. The partial written proof uses Lemma 3 and iterated Frobenius. The cyclic counts are related fixed Lean evidence.",
+    "domains": "The universe-polymorphic carrier may be finite or infinite. A unit is optional and zero may occur in X.",
+    "nonvacuity": "Free commutative monomials with an adjoined zero give finite generator sets satisfying the two hypotheses for every positive exponent. The pinned cyclic models additionally allow mixed product identifications and zeros.",
+    "preparer": "site-publication-d208f1ae4ccb556eec65d771cd42c80b8ed49184",
+    "reviewer": "site-review-g0YhJdCH5m7tnbFqkZeTrrBW6xu8wJZosCaTQyXmSKc",
+    "source_sha256": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34",
+    "target_digest": "7de6fd2bc7238ab7808f47eb81b75d9fae35da19765428bdb4936ec23df5db4a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §3, p. 5, Question 11. The conventions for the two kinds of powers are on the same page. Corollary 10 and the paragraph immediately preceding Question 11 give the prime and prime-power cases.",
+    "path": "README.md",
+    "prior_credit": "George M. Bergman posed Question 11 in arXiv v1 (2012) and retained it in v2 (2013). His Corollary 10 proves the bound for prime n. He extends the argument to prime powers using the iterated Frobenius identity and Lemma 3. At the fixed TrureTuring revision, the cyclic terminal semigroups and their xyz-zero quotients satisfy the bound on their designated three-element generator sets. The formal counts for those families are due to TrureTuring.",
+    "revision": "d208f1ae4ccb556eec65d771cd42c80b8ed49184",
+    "sha256": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34"
+  },
+  "source_digest": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34",
+  "sources": {
+    "README.md": {
+      "sha256": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GroupWithZero.Defs\nimport Mathlib.Data.Set.Card\n\n/-- `positivePower x k` is the power of `x` with positive exponent `k + 1`. -/\ndef BergmanQ11.positivePower {S : Type*} [Mul S] (x : S) : ℕ → S\n  | 0 => x\n  | k + 1 => x * BergmanQ11.positivePower x k\n\n/-- `mixedPower X k` consists of products of exactly `k + 1` elements of `X`. -/\ndef BergmanQ11.mixedPower {S : Type*} [Mul S] (X : Set S) : ℕ → Set S\n  | 0 => X\n  | k + 1 => Set.image2 (· * ·) X (BergmanQ11.mixedPower X k)\n\n/-- Bergman's Question 11. The exponents in the paper are `n + 1` and `i + 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type*) [SemigroupWithZero S] [IsMulCommutative S] (X : Set S),\n    X.Finite → ∀ n : ℕ,\n    Set.InjOn (fun x => BergmanQ11.positivePower x n) X →\n    (∀ x ∈ X, x ≠ 0 → BergmanQ11.positivePower x n ≠ 0) →\n    ∀ i : ℕ, i ≤ n →\n      (X \\ {0}).ncard ≤ (BergmanQ11.mixedPower X i \\ {0}).ncard\n",
+    "state": "preparing",
+    "target_digest": "7de6fd2bc7238ab7808f47eb81b75d9fae35da19765428bdb4936ec23df5db4a"
+  },
+  "target_id": "proposition"
+}
