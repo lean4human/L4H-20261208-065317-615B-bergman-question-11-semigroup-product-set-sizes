@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-065317-615B-bergman-question-11-semigroup-product-set-sizes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a commutative semigroup with absorbing zero $0$, and let $X\\subseteq S$ be finite. Fix a positive integer $n$ for which $x\\mapsto x^n$ is injective on $X$ and sends every nonzero element of $X$ to a nonzero element. For each positive integer $i$, define\n$$\nX^i=\\{x_1\\cdots x_i \\mid x_1,\\ldots,x_i\\in X\\}.\n$$\nMust the bound\n$$\n\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|\n$$\nhold for every integer $i$ with $1\\leq i\\leq n$?",
+          "title": "Bergman’s Question 11 on the size of semigroup product sets",
+          "value": "The question asks how much separation under a power map forces a finite set of generators to retain its size in shorter product sets, even when mixed products can coincide or become zero."
+        },
+        "zh": {
+          "statement": "设 $S$ 为带吸收零元 $0$ 的交换半群，$X\\subseteq S$ 为有限集。设正整数 $n$ 满足下述条件。幂映射 $x\\mapsto x^n$ 在 $X$ 上是单射，且将 $X$ 中每个非零元映为非零元。对每个正整数 $i$，定义\n$$\nX^i=\\{x_1\\cdots x_i \\mid x_1,\\ldots,x_i\\in X\\}.\n$$\n问对每个满足 $1\\leq i\\leq n$ 的整数 $i$，是否都有\n$$\n\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|\n$$\n成立？",
+          "title": "伯格曼第 11 问（半群乘积集的大小）",
+          "value": "这个问题刻画幂映射区分生成元的能力，能否在混合乘积可能重合或等于零时，仍保证较短乘积集中的非零元素足够多。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §3, p. 5, Question 11. The conventions for the two kinds of powers are on the same page. Corollary 10 and the paragraph immediately preceding Question 11 give the prime and prime-power cases.",
+        "path": "README.md",
+        "prior_credit": "George M. Bergman posed Question 11 in arXiv v1 (2012) and retained it in v2 (2013). His Corollary 10 proves the bound for prime n. He extends the argument to prime powers using the iterated Frobenius identity and Lemma 3. At the fixed TrureTuring revision, the cyclic terminal semigroups and their xyz-zero quotients satisfy the bound on their designated three-element generator sets. The formal counts for those families are due to TrureTuring.",
+        "revision": "d208f1ae4ccb556eec65d771cd42c80b8ed49184",
+        "sha256": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34"
+      },
+      "state": "preparing",
+      "target_digest": "7de6fd2bc7238ab7808f47eb81b75d9fae35da19765428bdb4936ec23df5db4a"
+    }
+  }
 }
