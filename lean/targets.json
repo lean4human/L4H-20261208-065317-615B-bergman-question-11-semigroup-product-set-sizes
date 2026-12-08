@@ -24,6 +24,30 @@
           "value": "这个问题刻画幂映射区分生成元的能力，能否在混合乘积可能重合或等于零时，仍保证较短乘积集中的非零元素足够多。"
         }
       },
+      "review": {
+        "boundary_cases": "X can be empty or consist only of zero. Lean index zero gives length one. The upper endpoint follows from the two power hypotheses and the inclusion of pure powers in mixed powers.",
+        "correspondence": {
+          "conclusion": "At each positive length up to and including n, there are at least as many nonzero mixed products as nonzero members of X.",
+          "correspondence": "Induction gives the prescribed two kinds of powers and the finiteness of each mixed product set. The bijections n ↦ n+1 and i ↦ i+1 take the Lean quantifiers and i ≤ n to the paper’s positive integers and 1 ≤ i ≤ n. Finite ncard and ordinary cardinality coincide after deleting zero.",
+          "definitions": "positivePower x k repeats x exactly k+1 times. mixedPower X k ranges over the independent products of k+1 factors from X. Set difference deletes the absorbing zero.",
+          "hypotheses": "S is an arbitrary commutative semigroup with absorbing zero, X is finite, and the positive n-th power map is injective on X and preserves nonzero elements of X.",
+          "reviewer": "site-review-g0YhJdCH5m7tnbFqkZeTrrBW6xu8wJZosCaTQyXmSKc",
+          "scope": "The target is the original commutative Question 11 for all positive exponents. Conjecture 8 concerns total semigroup size, Question 15 concerns contracted vector powers, Questions 16–18 and 23 concern dimensions, and Question 19 changes hypotheses.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §3, p. 5, Question 11, https://arxiv.org/html/1206.0326v2#Thmtheorem11. The power conventions and Corollary 10 precede it on the same page."
+        },
+        "dependencies": "The original statement and definitions are in §3. The target uses Mathlib semigroup classes, Set.image2, Set.InjOn, Set.Finite and Set.ncard. The partial written proof uses Lemma 3 and iterated Frobenius. The cyclic counts are related fixed Lean evidence.",
+        "domains": "The universe-polymorphic carrier may be finite or infinite. A unit is optional and zero may occur in X.",
+        "evidence": {
+          "audit_sha256": "1b31aebf5deecc7e535634f2290fcee6b75a3da4cbb8bec9b08041572440db0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a81cbbfe9321945d7beabe9d4bb6e4d2bc829dd02c8d1a5455d83ecb869df6c0"
+        },
+        "nonvacuity": "Free commutative monomials with an adjoined zero give finite generator sets satisfying the two hypotheses for every positive exponent. The pinned cyclic models additionally allow mixed product identifications and zeros.",
+        "preparer": "site-publication-d208f1ae4ccb556eec65d771cd42c80b8ed49184",
+        "reviewer": "site-review-g0YhJdCH5m7tnbFqkZeTrrBW6xu8wJZosCaTQyXmSKc",
+        "source_sha256": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34",
+        "target_digest": "7de6fd2bc7238ab7808f47eb81b75d9fae35da19765428bdb4936ec23df5db4a"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "d208f1ae4ccb556eec65d771cd42c80b8ed49184",
         "sha256": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7de6fd2bc7238ab7808f47eb81b75d9fae35da19765428bdb4936ec23df5db4a"
     }
   }

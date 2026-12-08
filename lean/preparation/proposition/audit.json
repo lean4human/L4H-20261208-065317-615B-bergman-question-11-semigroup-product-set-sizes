@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Infinite carriers and carriers with or without an identity are allowed.",
+      "clause": "commutative-semigroup-with-zero",
+      "conclusion": "The bound is required in every admissible S.",
+      "definitions": "SemigroupWithZero gives associative multiplication and left and right absorbing zero. IsMulCommutative gives commutativity for this multiplication.",
+      "dependencies": "Question 11 and the semigroup conventions in §3. Mathlib supplies the two classes.",
+      "hypotheses": "No ambient finiteness, nilpotence, cancellation, identity or characteristic restriction is imposed.",
+      "nonvacuity": "The additive nonnegative integers viewed multiplicatively, together with a separate absorbing zero, give an infinite example with distinct nonzero powers.",
+      "quantifiers": "Quantify over every semigroup with the listed structures.",
+      "scope_and_credit": "Bergman states the commutative question. The noncommutative extension is a distinct branch of Question 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set, the zero singleton and finite sets with or without zero are included.",
+      "clause": "finite-subset",
+      "conclusion": "The same X occurs in the assumptions, the mixed products and both cardinalities.",
+      "definitions": "Set S represents arbitrary subsets of S. Set.Finite is finite support as a set.",
+      "dependencies": "Question 11 explicitly assumes finite X. Mathlib supplies Set.Finite.",
+      "hypotheses": "Only the subset X is required to be finite. The ambient semigroup can have infinitely many elements.",
+      "nonvacuity": "The finite set containing the absorbing zero and two distinct positive generators in a free commutative monoid with zero is admissible for every positive exponent.",
+      "quantifiers": "The target quantifies over every subset X satisfying X.Finite.",
+      "scope_and_credit": "Bergman uses finite X in Question 11. Conjecture 8 uses the entire finite nilpotent semigroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero encodes exponent one.",
+      "clause": "positive-pure-power",
+      "conclusion": "The power in both assumptions uses exactly the same exponent.",
+      "definitions": "The recursion starts with one copy of x and prepends one additional copy at each step.",
+      "dependencies": "The pure power convention in §3 and the positive n in Question 11 determine the recursion.",
+      "hypotheses": "Associativity justifies treating the chosen bracketing as the usual semigroup power.",
+      "nonvacuity": "A singleton containing a nonzero idempotent satisfies both power assumptions for any positive exponent.",
+      "quantifiers": "Every Lean n in ℕ corresponds to the paper exponent n+1.",
+      "scope_and_credit": "Bergman’s Corollary 10 and its Frobenius extension cover prime powers. The question ranges over all positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When 0 belongs to X, pairs involving 0 are included.",
+      "clause": "injective-on-X",
+      "conclusion": "This supplies the pairwise separation premise for the subsequent bound.",
+      "definitions": "Set.InjOn is injectivity restricted to the set X.",
+      "dependencies": "Question 11 says one-to-one on X. Mathlib supplies Set.InjOn.",
+      "hypotheses": "The map is required to be injective on all of X at the selected exponent.",
+      "nonvacuity": "Distinct pure powers of distinct generators in a free commutative semigroup with zero satisfy this premise.",
+      "quantifiers": "For every pair x,y in X, equality of their indicated powers implies equality of x and y.",
+      "scope_and_credit": "The hypothesis in Question 11 is on the pure power map. Example 13 changes this premise to a mixed product count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absorption makes every positive power of zero equal to zero, and the nonzero premise is vacuous for x = 0.",
+      "clause": "nonvanishing-on-nonzero-X",
+      "conclusion": "It ensures every nonzero member contributes a nonzero terminal pure power.",
+      "definitions": "The conclusion of the premise asserts inequality to the semigroup zero after taking the indicated pure power.",
+      "dependencies": "Question 11 expressly says the power map takes no nonzero element of X to 0.",
+      "hypotheses": "This is a separate premise at the same exponent as injectivity.",
+      "nonvacuity": "A singleton consisting of a nonzero nilpotent whose selected power is zero shows why this clause matters even with injectivity.",
+      "quantifiers": "All x in X with x ≠ 0 are covered.",
+      "scope_and_credit": "Bergman states nonvanishing elementwise in Question 11. Question 15 asks about vector powers on an entire span.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives X. Mixed products may coincide or equal zero.",
+      "clause": "mixed-products",
+      "conclusion": "Induction identifies mixedPower X k with every mixed product of length k+1. The same induction gives finiteness by Set.Finite.image2.",
+      "definitions": "Set.image2 applies multiplication between one element of X and a mixed product from the preceding index.",
+      "dependencies": "Section 3 defines X^i as all i-fold products. Mathlib supplies Set.image2.",
+      "hypotheses": "Associativity gives the ordinary mixed product and permits repeated factors.",
+      "nonvacuity": "With two free commutative generators, the mixed length-two product ab occurs together with a² and b².",
+      "quantifiers": "At index k the factors range independently over X in each of k+1 slots.",
+      "scope_and_credit": "Bergman distinguishes mixed products from pure powers. Example 12 shows that substituting pure powers in the bound changes the answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one there is equality. At the terminal length the nonzero pure powers give an injection into the nonzero mixed products.",
+      "clause": "interval-and-cardinality",
+      "conclusion": "The source lower bound is written with X minus zero on the left of ≤ and the mixed products minus zero on the right.",
+      "definitions": "Set difference removes the singleton zero on each side. Set.ncard is the cardinality of each of these finite sets.",
+      "dependencies": "The last line of Question 11 gives both the direction and interval of the bound.",
+      "hypotheses": "The bound uses the same X and the selected terminal exponent from the hypotheses.",
+      "nonvacuity": "Mixed products of a one-element set with a nonzero idempotent are singletons at every length.",
+      "quantifiers": "Indices i ≤ n are exactly the positive lengths i+1 ≤ n+1. Both endpoints are represented.",
+      "scope_and_credit": "The fixed TrureTuring product counts concern two designated three-generator families. Bergman poses the universal bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a81cbbfe9321945d7beabe9d4bb6e4d2bc829dd02c8d1a5455d83ecb869df6c0",
+  "repository": "lean4human/L4H-20261208-065317-615B-bergman-question-11-semigroup-product-set-sizes",
+  "reviewer_operation": "site-review-g0YhJdCH5m7tnbFqkZeTrrBW6xu8wJZosCaTQyXmSKc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1, v2 and author final copies state the same question. The frozen manuscript and bilingual publication preserve the commutative semigroup with absorbing zero, finite X, arbitrary positive terminal exponent, injectivity on all of X, and preservation of nonzero powers. Induction identifies the recursive Lean powers with the paper’s pure powers and mixed products. The index shift covers exactly the positive lengths through the terminal exponent, and removing the singleton zero gives the precise finite cardinals and inequality direction. The source credit separates Bergman’s prime-power argument and the two scoped cyclic computations. None of these partial results supplies the universal affirmative assertion or its negation.",
+  "source_digest": "f3bd4d0ab63c125aa12a430aac797ae3e7991c135af365e697c1a6ee8fa58b34",
+  "target_id": "proposition"
+}
